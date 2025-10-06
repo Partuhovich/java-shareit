@@ -2,13 +2,19 @@ package ru.practicum.shareit.item.dto;
 
 import ru.practicum.shareit.item.model.Item;
 
-public final class ItemMapper {
+import java.util.List;
 
-    public static ItemDto toDto(Item item) {
-        return new ItemDto(item.getId(), item.getName(), item.getDescription(), item.getAvailable());
+public final class ItemMapper {
+    private ItemMapper() {
     }
 
-    public static Item toModel(long ownerId, ItemDto item) {
-        return new Item(item.getId(), item.getName(), item.getDescription(), item.getAvailable(), ownerId);
+    public static ItemDto toDto(Item item) {
+        return new ItemDto(item.getId(), item.getName(), item.getDescription(), item.getAvailable(),
+                null, null, List.of());
+    }
+
+
+    public static Item toModel(ItemDto item) {
+        return new Item(item.getId(), item.getName(), item.getDescription(), item.getAvailable(), null);
     }
 }
